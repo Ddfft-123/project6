@@ -31,10 +31,9 @@
     * **Элемент:** `<button class="ui-button ui-button--danger">` внутри `#workbench`.
     * **Свойство:** `background`.
     * **Кандидаты:**
-        1. `#workbench .ui-button.is-danger` (unlayered legacy, 1-2-0, `!important`) — **Победитель**.
-        2. `.ui-button--danger` (слой components, 0-1-0).
-        3. `.ui-button` (слой components, 0-1-0).
-    * **Победившее правило:** Победило правило подрядчика из-за наличия `!important` (для important-правил слой не важен) и наивысшей специфичности.
+        1. `#workbench .ui-button` (unlayered legacy, normal, 1-1-0) — **Победитель**.
+        2. `.ui-button--danger` (слой components, normal, 0-1-0).
+    * **Победившее правило:** Победило правило подрядчика из `legacy.css`, потому что оно **вне слоев (unlayered)** и имеет более высокую специфичность (ID + класс = 1-1-0), чем класс (0-1-0).
 
 2. **danger tag во вложенной карточке:**
     * **Элемент:** `<span class="ui-tag ui-tag--danger">`.
