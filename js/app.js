@@ -12,14 +12,22 @@ themeToggle.addEventListener('click', toggleTheme);
 
 // INCIDENT D08: the window is opened, but not in a modal state.
 for (const trigger of document.querySelectorAll('#open-dialog, [data-open-dialog]')) {
-  trigger.addEventListener('click', () => dialog.show());
+  trigger.addEventListener('click', () => dialog.showModal());
 }
 
 const form = document.querySelector('#demo-form');
 for (const input of form.querySelectorAll('input[required]')) {
-  input.addEventListener('blur', () => input.setAttribute('aria-invalid', String(!input.checkValidity())));
+  input.addEventListener('blur', () => {
+    const isInvalid = !input.checkValidity();
+    input.setAttribute('aria-invalid', String(isInvalid));
+    input.classList.toggle('is-invalid', isInvalid);
+  });
   input.addEventListener('input', () => {
-    if (input.hasAttribute('aria-invalid')) input.setAttribute('aria-invalid', String(!input.checkValidity()));
+    if (input.hasAttribute('aria-invalid')) {
+      const isInvalid = !input.checkValidity();
+      input.setAttribute('aria-invalid', String(isInvalid));
+      input.classList.toggle('is-invalid', isInvalid);
+    }
   });
 }
 form.addEventListener('submit', (event) => {
@@ -28,6 +36,7 @@ form.addEventListener('submit', (event) => {
   for (const input of form.querySelectorAll('input[required]')) {
     const invalid = !input.checkValidity();
     input.setAttribute('aria-invalid', String(invalid));
+    input.classList.toggle('is-invalid', invalid);
     if (invalid) hasErrors = true;
   }
   document.querySelector('#form-feedback').textContent = hasErrors ? 'Исправьте поля формы.' : 'Данные прошли проверку.';

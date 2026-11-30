@@ -24,8 +24,17 @@
   --shadow-card: 0 15px 45px rgba(30, 42, 87, .08);
   --control-height: 2.75rem;
   --motion-fast: 160ms;
+  --color-btn-primary: #3659d9;
+  --color-btn-danger: #b42336;
+  --color-btn-danger-hover: #971d2a;
+  --color-switch-track: #adb7c6;
+  --color-alert-ink: #111827;
+  --color-dialog-shadow: rgba(8, 15, 45, .28);
+  --color-dialog-backdrop: rgba(10, 17, 40, .65);
+  --color-white: #ffffff;
 }
 :root[data-theme='dark'] {
+  --color-btn-primary: #90a6ff;
   --color-canvas: #10182b;
   --color-surface: #18243d;
   --color-surface-alt: #202e4a;

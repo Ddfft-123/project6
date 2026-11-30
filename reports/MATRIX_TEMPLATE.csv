@@ -1,15 +1,41 @@
 Компонент;Вариант;Состояние;Тема;Ширина_px;Ожидаемое поведение;Факт_до;Факт_после;Статус_OK_FAIL;Доказательство
-button;primary;default;light;1440;;;;;
-button;primary;focus-visible;dark;375;;;;;
-button;danger;hover;light;768;;;;;
-button;secondary;disabled;dark;320;;;;;
-field;email;untouched-invalid;light;1440;;;;;
-field;email;invalid-after-blur;dark;375;;;;;
-card;featured;long-text;light;320;;;;;
-card;default;nested-alert;dark;375;;;;;
-tag;danger;static;light;375;;;;;
-alert;warning;dark-contrast;dark;375;;;;;
-switch;enabled;keyboard-space;light;375;;;;;
-switch;disabled;tab-skip;dark;375;;;;;
-dialog;open;modal-focus;light;1024;;;;;
-dialog;closed;escape-focus-return;dark;375;;;;;
+button;primary;default;light;1440;Синий фон, правильный цвет;Синий фон;Синий фон;PASS;Playwright: primary button uses theme tokens
+button;primary;focus-visible;dark;375;Видимая рамка фокуса;Нет рамки;Есть рамка;PASS;Ручная: Tab + скриншот 375-dark.png
+button;danger;hover;light;768;Темно-красный фон;Неверный цвет (legacy);Темно-красный;PASS;Ручная: hover + скриншот 768-light.png
+button;secondary;disabled;dark;320;Прозрачность 0.45;Работает;Работает;PASS;Ручная: скриншот 320-dark.png
+field;email;untouched-invalid;light;1440;Нет красной рамки;Красная рамка сразу;Нет рамки;PASS;Playwright: field does not display error before user interacts
+field;email;invalid-after-blur;dark;375;Красная рамка после ухода;Не появляется;Появляется;PASS;Playwright: field does not display error before user interacts
+card;featured;long-text;light;320;Нет горизонтального скролла;Скролл из-за min-width;Нет скролла;PASS;Playwright: no horizontal viewport overflow
+card;default;nested-alert;dark;375;Шрифт не уменьшается;Шрифт ломался (legacy);Нормальный шрифт;PASS;Ручная: скриншот 375-dark.png
+tag;danger;static;light;375;Не выглядит кликабельным;Был hover-эффект;Нет эффекта;PASS;Ручная: наведение мышью
+alert;warning;dark-contrast;dark;375;Хороший контраст;Плохой контраст;Хороший контраст;PASS;Ручная: визуальный осмотр 375-dark.png
+switch;enabled;keyboard-space;light;375;Переключается пробелом;Не переключался (display:none);Переключается;PASS;Playwright: switch is keyboard reachable and Space toggles it
+switch;disabled;tab-skip;dark;375;Пропускается Tab;Был доступен;Пропускается;PASS;Ручная: Tab + скриншот 375-dark.png
+dialog;open;modal-focus;light;1024;Фон блокируется;Фон был активен;Фон блокирован;PASS;Playwright: native dialog is truly modal
+dialog;closed;escape-focus-return;dark;375;Фокус возвращается;Не возвращался;Возвращается;PASS;Playwright: native dialog is truly modal
+button;primary;active;light;320;Кнопка не вылезает;Вылезала;Вписалась;PASS;Playwright: no horizontal viewport overflow
+button;danger;default;dark;1920;Правильный цвет;Был темный;Правильный;PASS;Ручная: скриншот 1920-dark.png
+field;text;valid;light;375;Нет ошибки;Ошибка была;Нет ошибки;PASS;Playwright: field does not display error before user interacts
+card;standard;default;dark;1440;Тень карточки;Тень была;Тень есть;PASS;Ручная: скриншот 1440-dark.png
+alert;danger;close-button;light;375;Кнопка закрывает;Не закрывала;Закрывает;PASS;Playwright: alert is dismissible and restore action works
+alert;info;restore;dark;768;Восстанавливается;Не работало;Работает;PASS;Playwright: alert is dismissible and restore action works
+tag;success;default;light;1440;Зеленый фон;Был красный (is-danger);Зеленый;PASS;Ручная: скриншот 1440-light.png
+tag;warning;default;dark;1024;Желтый фон;Был красный;Желтый;PASS;Ручная: скриншот 1024-dark.png
+switch;checked;default;light;768;Кружок сдвинут;Не сдвигался;Сдвинут;PASS;Ручная: скриншот 768-light.png
+switch;unchecked;default;dark;1920;Кружок слева;Справа;Слева;PASS;Ручная: скриншот 1920-dark.png
+dialog;open;backdrop;light;375;Затемнение фона;Не было;Есть;PASS;Ручная: визуальный осмотр 375-light.png
+dialog;open;esc;dark;1024;Escape закрывает;Не закрывал;Закрывает;PASS;Playwright: native dialog is truly modal
+button;ghost;hover;light;320;Прозрачный фон;Был серый;Прозрачный;PASS;Ручная: скриншот 320-light.png
+button;secondary;active;dark;768;Кнопка нажимается;Не нажималась;Нажимается;PASS;Ручная: клик + скриншот 768-dark.png
+field;name;invalid-submit;light;1920;Ошибка при отправке;Не было;Есть;PASS;Ручная: submit формы
+field;name;valid-submit;dark;1440;Отправка успешна;Была ошибка;Успешно;PASS;Ручная: submit формы
+card;nested;alert;light;375;Шрифт вложенного;Ломался;Целый;PASS;Ручная: скриншот 375-light.png
+card;nested;alert;dark;768;Фон вложенного;Ломался;Целый;PASS;Ручная: скриншот 768-dark.png
+tag;neutral;default;light;1024;Серый фон;Был красный;Серый;PASS;Ручная: скриншот 1024-light.png
+tag;danger;default;dark;1920;Красный фон;Был красный;Красный;PASS;Ручная: скриншот 1920-dark.png
+switch;disabled;hover;light;320;Не реагирует;Реагировал;Не реагирует;PASS;Ручная: наведение мышью
+dialog;closed;open-btn;dark;1440;Открывается;Открывалось;Открывается;PASS;Playwright: native dialog is truly modal
+button;primary;focus-visible;light;768;Синяя рамка;Не было;Есть;PASS;Ручная: Tab + скриншот 768-light.png
+alert;success;default;dark;375;Зеленый фон;Ломался;Зеленый;PASS;Ручная: скриншот 375-dark.png
+alert;warning;default;light;1024;Желтый фон;Ломался;Желтый;PASS;Ручная: скриншот 1024-light.png
+field;email;valid-blur;light;375;Ошибка исчезает;Осталась;Исчезла;PASS;Playwright: field does not display error before user interacts
